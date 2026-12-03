@@ -14,6 +14,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { formatResearchEvidence, researchWithWebSearch } from '@/lib/ai/research';
 import { BOOK_RESEARCH_DOMAINS } from '@/lib/book-workflow/prompts';
 import { sanitizeEditorialText } from '@/lib/book-workflow/output';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 /**
  * Analyze document and generate adjustments based on instructions
@@ -164,7 +165,7 @@ async function analyzeBatch(
     // Gemini with 429 retry (quota/rate limit)
     const genAI = new GoogleGenerativeAI(apiKey);
     const modelConfig: any = {
-      model,
+      model: resolveGeminiModel(model),
       generationConfig: {
         temperature: creativity / 10,
         maxOutputTokens: 8192

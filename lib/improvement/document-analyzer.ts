@@ -3,6 +3,7 @@ import { parseStringPromise } from 'xml2js';
 import fs from 'fs/promises';
 import { isOpenAIGpt5Family, openaiCompletionTokenLimit } from '@/lib/ai/openai-compat';
 import { DocumentStructure, GlobalContext } from './types';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 /**
  * Extrai texto de um nó recursivamente
@@ -273,7 +274,7 @@ Retorne APENAS um JSON válido no formato:
     const { isGemini429, parseGeminiRetryDelayMs, sleep } = await import('@/lib/ai/gemini-retry');
     const genAI = new GoogleGenerativeAI(apiKey);
     const geminiModel = genAI.getGenerativeModel({
-      model,
+      model: resolveGeminiModel(model),
       generationConfig: {
         temperature: 0.3,
         maxOutputTokens: 8192

@@ -10,6 +10,7 @@ import OpenAI from 'openai';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import Anthropic from '@anthropic-ai/sdk';
 import { isOpenAIGpt5Family, openaiCompletionTokenLimit } from './openai-compat';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 export type SimpleMessage = { role: 'user' | 'assistant'; content: string };
 
@@ -67,7 +68,7 @@ async function chatOpenAI(req: AgentChatRequest, apiKey: string): Promise<string
 
 async function chatGemini(req: AgentChatRequest, apiKey: string): Promise<string> {
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: req.model, systemInstruction: req.systemPrompt });
+  const model = genAI.getGenerativeModel({ model: resolveGeminiModel(req.model), systemInstruction: req.systemPrompt });
 
   // Gemini wants alternating user/model turns; assistant -> model.
   const history = req.history.map(m => ({
@@ -144,7 +145,7 @@ export async function chatWithAgentLong(req: AgentChatRequest): Promise<string> 
     }
     case 'gemini': {
       const genAI = new GoogleGenerativeAI(apiKey);
-      const model = genAI.getGenerativeModel({ model: req.model, systemInstruction: req.systemPrompt });
+      const model = genAI.getGenerativeModel({ model: resolveGeminiModel(req.model), systemInstruction: req.systemPrompt });
       const result = await model.generateContent({
         contents: [{ role: 'user', parts: [{ text: req.userMessage }] }],
         generationConfig: { temperature: 0.3, maxOutputTokens: 65536 },

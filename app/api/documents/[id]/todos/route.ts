@@ -45,7 +45,7 @@ export async function POST(
     }
 
     const provider = body.provider || 'gemini';
-    const model = body.model || 'gemini-2.5-flash';
+    const model = body.model || 'gemini-3.5-flash';
     const targetLanguage = body.targetLanguage || 'pt';
     const adaptStyle = body.adaptStyle || 'simplified';
 
@@ -288,7 +288,7 @@ async function runNormsStep(
 
     const normsProvider: 'openai' | 'gemini' | 'anthropic' =
       config.provider === 'grok' ? 'gemini' : config.provider;
-    const normsModel = config.provider === 'grok' ? 'gemini-2.5-flash' : config.model;
+    const normsModel = config.provider === 'grok' ? 'gemini-3.5-flash' : config.model;
     const normsApiKey = getApiKey(normsProvider);
 
     const references = await detectNormsInDocument(

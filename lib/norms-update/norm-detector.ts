@@ -2,6 +2,7 @@ import { NormReference, NormType } from './types';
 import { isGemini429, parseGeminiRetryDelayMs, sleep } from '@/lib/ai/gemini-retry';
 import { isOpenAIGpt5Family, openaiCompletionTokenLimit } from '@/lib/ai/openai-compat';
 import { randomUUID } from 'crypto';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 /**
  * Detecta referências a normas, leis, decretos no documento usando IA
@@ -111,7 +112,7 @@ Retorne APENAS o JSON.`;
         const { GoogleGenerativeAI } = await import('@google/generative-ai');
         const genAI = new GoogleGenerativeAI(apiKey);
         const geminiModel = genAI.getGenerativeModel({
-          model,
+          model: resolveGeminiModel(model),
           generationConfig: {
             temperature: 0.1,
             maxOutputTokens: 8192

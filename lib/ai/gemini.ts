@@ -5,6 +5,7 @@ import { state } from '../state';
 import { isGemini429, parseGeminiRetryDelayMs, sleep, backoffDelayMs, MAX_RETRY_ATTEMPTS } from './gemini-retry';
 import { geminiRateLimiter } from './rate-limiter';
 import { recordUsage } from './job-budget';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 export async function executeGemini(
   request: ChatRequest,
@@ -13,7 +14,7 @@ export async function executeGemini(
   const startTime = Date.now();
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: request.model });
+  const model = genAI.getGenerativeModel({ model: resolveGeminiModel(request.model) });
 
   const systemPrompt = buildSystemPrompt(request.action);
   const userPrompt = buildUserPrompt(request.question, request.context);

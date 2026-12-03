@@ -3,6 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai';
 import { normalizeSources } from './source-utils';
 import type { ResearchRequest, ResearchResult } from './types';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 export * from './types';
 export * from './source-utils';
@@ -141,7 +142,7 @@ async function researchOpenAICompatible(request: ResearchRequest): Promise<Resea
 async function researchGemini(request: ResearchRequest): Promise<ResearchResult> {
   const ai = new GoogleGenAI({ apiKey: request.apiKey });
   const response: any = await ai.models.generateContent({
-    model: request.model,
+    model: resolveGeminiModel(request.model),
     contents: researchPrompt(request),
     config: {
       systemInstruction: RESEARCH_SYSTEM,

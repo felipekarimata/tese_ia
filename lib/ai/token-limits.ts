@@ -90,6 +90,10 @@ export const MODEL_MAX_OUTPUT_TOKENS: Record<string, number> = {
   'gpt-3.5-turbo': 4096,
 
   // Gemini
+  'gemini-3.5-flash': 8192,
+  'gemini-3.6-flash': 8192,
+  'gemini-3.5-flash-lite': 8192,
+  'gemini-3.1-pro-preview': 8192,
   'gemini-3-flash-preview': 8192,
   'gemini-2.5-flash': 8192,
   'gemini-2.5-flash-lite': 8192,

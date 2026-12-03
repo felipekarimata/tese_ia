@@ -16,6 +16,7 @@ import OpenAI from 'openai';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { randomUUID } from 'crypto';
 import { formatBookContextForPrompt } from '@/lib/books/context';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 /**
  * Analyze document and generate adaptations based on style and audience
@@ -213,7 +214,7 @@ async function analyzeBatch(
       } else {
         // Gemini
         const genAI = new GoogleGenerativeAI(apiKey);
-        const geminiModel = genAI.getGenerativeModel({ model });
+        const geminiModel = genAI.getGenerativeModel({ model: resolveGeminiModel(model) });
 
         const result = await geminiModel.generateContent({
           contents: [{

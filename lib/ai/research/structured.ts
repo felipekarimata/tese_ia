@@ -3,6 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai';
 import type { AIProvider } from '../types';
 import { isOpenAIGpt5Family, openaiCompletionTokenLimit } from '../openai-compat';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 export type ParsedStructuredJson = {
   value: unknown;
@@ -75,7 +76,7 @@ export async function generateStructuredJson(params: {
   if (params.provider === 'gemini') {
     const ai = new GoogleGenAI({ apiKey: params.apiKey });
     const response: any = await ai.models.generateContent({
-      model: params.model,
+      model: resolveGeminiModel(params.model),
       contents: params.prompt,
       config: {
         systemInstruction: params.system,

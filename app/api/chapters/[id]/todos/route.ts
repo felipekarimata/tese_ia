@@ -23,7 +23,7 @@ export async function POST(
     const body: TodosBody = await req.json().catch(() => ({}));
 
     const provider = body.provider || 'gemini';
-    const model = body.model || 'gemini-2.5-flash';
+    const model = body.model || 'gemini-3.5-flash';
 
     runTodosPipeline(chapterId, {
       provider,

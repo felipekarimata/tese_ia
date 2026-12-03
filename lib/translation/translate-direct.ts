@@ -10,6 +10,7 @@ import { protectGlossaryTerms, restoreGlossaryTerms, DEFAULT_GLOSSARY, type Glos
 import { sanitizeEditorialText } from '@/lib/book-workflow/output';
 import { getEffectiveCommandPrompt } from '@/lib/book-workflow/prompt-settings';
 import { formatBookContextForPrompt } from '@/lib/books/context';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 /**
  * Traduz texto usando APENAS OpenAI com retry automático em caso de rate limit
@@ -165,7 +166,7 @@ async function translateWithGemini(prompt: string, model: string, maxTokens: num
   if (!apiKey) throw new Error('Google API key not configured');
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const geminiModel = genAI.getGenerativeModel({ model });
+  const geminiModel = genAI.getGenerativeModel({ model: resolveGeminiModel(model) });
 
   const maxRetries = MAX_RETRY_ATTEMPTS;
   let lastError: any;

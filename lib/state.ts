@@ -188,6 +188,12 @@ export const state: {
       "gpt-5.4-mini": { in: 0.00075, out: 0.0045 },
       "gpt-4o-mini": { in: 0.00015, out: 0.0006 },
       "gpt-4o": { in: 0.005, out: 0.015 },
+      // Gemini atuais: estimativa conservadora (por 1K tokens) para o budget por capítulo
+      // não ficar zerado. Conferir a tabela oficial do Google e ajustar se preciso.
+      "gemini-3.5-flash": { in: 0.0005, out: 0.003 },
+      "gemini-3.6-flash": { in: 0.0005, out: 0.003 },
+      "gemini-3.5-flash-lite": { in: 0.0001, out: 0.0004 },
+      "gemini-3.1-pro-preview": { in: 0.002, out: 0.012 },
       "gemini-3-flash-preview": { in: 0.000075, out: 0.0003 },
       "gemini-2.5-flash": { in: 0.000075, out: 0.0003 },
       "gemini-2.5-flash-lite": { in: 0.00005, out: 0.0002 },

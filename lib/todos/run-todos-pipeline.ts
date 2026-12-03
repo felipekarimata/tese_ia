@@ -329,7 +329,7 @@ async function runNormsStep(
 
     const normsProvider: 'openai' | 'gemini' | 'anthropic' =
       config.provider === 'grok' ? 'gemini' : config.provider;
-    const normsModel = config.provider === 'grok' ? 'gemini-2.5-flash' : config.model;
+    const normsModel = config.provider === 'grok' ? 'gemini-3.5-flash' : config.model;
     const apiKey = getApiKey(normsProvider);
 
     const references = await detectNormsInDocument(paragraphsWithContext, normsProvider, normsModel, apiKey);

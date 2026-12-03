@@ -121,7 +121,7 @@ export function classifyAIError(messageOrError: string | unknown): AIErrorInfo {
       kind: 'model',
       title: `Modelo indisponível${providerLabel}`,
       message: 'O modelo selecionado não está disponível para essa chave, região ou versão da API. Troque o modelo em Configurações ou selecione outro modelo no topo da página.',
-      hint: 'Para Gemini, tente gemini-2.5-flash quando um modelo preview falhar.',
+      hint: 'Para Gemini, tente gemini-3.5-flash ou gemini-3-flash-preview.',
       provider,
       raw: text,
     };

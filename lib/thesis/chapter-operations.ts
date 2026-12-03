@@ -37,6 +37,7 @@ import {
   getChapterBookContextMetadata,
   isBooksSchemaMissingError,
 } from '@/lib/books/repository';
+import { resolveGeminiModel } from '@/lib/ai/gemini-models';
 
 export type ChapterOperation = 'improve' | 'translate' | 'adjust' | 'adapt' | 'update';
 
@@ -1362,7 +1363,7 @@ Respond with ONLY a JSON object in this format:
     // Gemini with 429 retry
     const { GoogleGenerativeAI } = await import('@google/generative-ai');
     const genAI = new GoogleGenerativeAI(apiKey);
-    const geminiModel = genAI.getGenerativeModel({ model });
+    const geminiModel = genAI.getGenerativeModel({ model: resolveGeminiModel(model) });
     const maxRetries = 4;
     let lastErr: any;
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
